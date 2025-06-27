@@ -11,6 +11,7 @@ import {
 import MainLayout from './Layout/MainLayout.jsx';
 import Home from './Components/Home/Home.jsx';
 import Register from './Pages/Register.jsx';
+import Login from './Pages/Login.jsx';
 import AuthProvider from './Provider/AuthProvider.jsx';
 import ErrorPage from './Pages/ErrorPage.jsx';
 
@@ -26,7 +27,11 @@ const router = createBrowserRouter([
     {
       path: '/register',
       Component: Register
-    }
+    },
+    {
+      path: '/login',
+      Component: Login
+    },
    ]
   },
   {
