@@ -1,7 +1,12 @@
-import React from "react";
+import React, { use } from "react";
+import { AuthContext } from "../Provider/AuthContext";
 
 const Register = () => {
+
+    const userInfo = use(AuthContext);
+    console.log(userInfo)
   const handleRegister = (e) => {
+
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
