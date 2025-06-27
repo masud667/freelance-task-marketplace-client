@@ -10,6 +10,7 @@ import {
 } from "react-router";
 import MainLayout from './Layout/MainLayout.jsx';
 import Home from './Components/Home/Home.jsx';
+import Register from './Pages/Register.jsx';
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
     {
       index: true,
       Component: Home,
+    },
+    {
+      path: '/register',
+      Component: Register
     }
    ]
   },
