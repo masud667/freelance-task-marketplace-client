@@ -8,11 +8,19 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router";
+import MainLayout from './Layout/MainLayout.jsx';
+import Home from './Components/Home/Home.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Hello World</div>,
+   Component: MainLayout,
+   children: [
+    {
+      index: true,
+      Component: Home,
+    }
+   ]
   },
 ]);
 createRoot(document.getElementById('root')).render(
