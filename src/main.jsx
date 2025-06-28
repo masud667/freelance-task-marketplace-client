@@ -14,6 +14,7 @@ import Register from './Pages/Register.jsx';
 import Login from './Pages/Login.jsx';
 import AuthProvider from './Provider/AuthProvider.jsx';
 import ErrorPage from './Pages/ErrorPage.jsx';
+import AddTaskPage from './Pages/AddTask/AddTaskPage.jsx';
 
 const router = createBrowserRouter([
   {
@@ -30,9 +31,15 @@ const router = createBrowserRouter([
     },
     {
       path: '/login',
-      Component: Login
+      Component: Login,
+     
     },
    ]
+  },
+  {
+    path:'/add-task',
+    Component: AddTaskPage,
+    loader: () => fetch("/Tasks.json"),
   },
   {
     path: '/*',

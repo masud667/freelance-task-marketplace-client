@@ -11,7 +11,7 @@ const NotFoundPage = () => {
   }, []);
 
   return (
-    <div className="py-6 relative min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 overflow-hidden">
+    <div className="py-6 relative min-h-screen bg-gradient-to-br from-teal-900 via-purple-900 to-pink-800 overflow-hidden">
       {/* Stars background */}
       {[...Array(50)].map((_, i) => (
         <div
