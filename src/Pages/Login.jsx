@@ -46,12 +46,12 @@ const Login = () => {
   };
 
   
-  };
+
 
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      animate={{ opacity: 0, y: 0 }}
       transition={{ duration: 0.5 }}
       className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 to-teal-100 p-4"
     >
@@ -156,7 +156,7 @@ const Login = () => {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={handleGoogleLogin}
+        
               className="btn btn-outline btn-block gap-2"
             >
               <FaGoogle className="text-red-500" />

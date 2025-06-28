@@ -1,9 +1,12 @@
 import React from 'react';
+import Banner from '../BannerSection/Banner';
 
 const Home = () => {
     return (
         <div>
-            <h2>Hello, this is home page</h2>
+        <Banner>
+            
+        </Banner>
         </div>
     );
 };
