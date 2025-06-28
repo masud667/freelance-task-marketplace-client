@@ -1,72 +1,99 @@
-import { use, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import { FaGoogle, FaEye, FaEyeSlash } from "react-icons/fa";
 import { AuthContext } from "../Provider/AuthContext";
+import { use } from "react";
 import Swal from "sweetalert2";
 
 const Register = () => {
-  const { createUser } = use(AuthContext);
+  const { createUser, signInWithGoogle, setUser, updateUserProfile } =
+    use(AuthContext);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     photoURL: "",
     password: "",
   });
-  const [errors, setErrors] = useState({});
-  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
-  //   const validate = () => {
-  //     const newErrors = {};
+  const validate = () => {
+    const newErrors = {};
 
-  //     if (!formData.name.trim()) newErrors.name = "Name is required";
-  //     if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
-  //       newErrors.email = "Invalid email";
+    if (!formData.name.trim()) newErrors.name = "Name is required";
+    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
+      newErrors.email = "Invalid email";
 
-  //     if (formData.password.length < 6) {
-  //       newErrors.password = "Password must be at least 6 characters";
-  //     } else if (!formData.password.match(/[A-Z]/)) {
-  //       newErrors.password = "Must include uppercase letter";
-  //     } else if (!formData.password.match(/[a-z]/)) {
-  //       newErrors.password = "Must include lowercase letter";
-  //     }
+    if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    } else if (!formData.password.match(/[A-Z]/)) {
+      newErrors.password = "Must include uppercase letter";
+    } else if (!formData.password.match(/[a-z]/)) {
+      newErrors.password = "Must include lowercase letter";
+    }
 
-  //     setErrors(newErrors);
-  //     return Object.keys(newErrors).length === 0;
-  //   };
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
-  const handleSubmit = async (e) => {
+  const googleSignIn = () => {
+    signInWithGoogle()
+      .then((result) => {
+        setUser(result.user);
+        console.log(result.user);
+        navigate("/");
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const form = e.target;
-const formData = new FormData(form);
-const { email, password, ...userProfile } = Object.fromEntries(formData.entries());
 
-createUser(email, password)
-  .then((result) => {
-    console.log("Firebase user:", result.user);
+    if (!validate()) return;
 
-    // Profile info DB te save
-    fetch("http://localhost:3000/users", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        email,
-        ...userProfile,
-      }),
-    })
+    setLoading(true);
+    const { email, password, name, photoURL } = formData;
+
+    createUser(email, password)
+      .then((result) => {
+        console.log("Firebase user:", result.user);
+
+        // Update Firebase profile
+        return updateUserProfile(name, photoURL).then(() => result);
+      })
+      .then((result) => {
+        // Prepare user object
+        const userProfile = {
+          email,
+          name,
+          photoURL,
+          creationTime: result.user?.metadata?.creationTime,
+          lastSignInTime: result.user?.metadata?.lastSignInTime,
+        };
+        console.log("User profile to save:", userProfile);
+
+        // Save to DB
+        return fetch("http://localhost:3000/users", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(userProfile),
+        });
+      })
       .then((res) => res.json())
       .then((data) => {
         if (data.insertedId) {
@@ -77,31 +104,16 @@ createUser(email, password)
             showConfirmButton: false,
             timer: 1500,
           });
+          navigate("/");
         }
+      })
+      .catch((error) => {
+        console.log(error);
+        setErrors({ general: error.message });
+      })
+      .finally(() => {
+        setLoading(false);
       });
-  })
-  .catch((error) => {
-    console.log(error);
-  });
-
-
-    // if (!validate()) return;
-
-    // setLoading(true);
-    // try {
-    //   const result = await createUser(formData.email, formData.password);
-
-    // await updateProfile(result.user, {
-    //   displayName: formData.name,
-    //   photoURL: formData.photoURL || null,
-    // });
-
-    // Save to your backend database
-    // const saveUser = {
-    //   name: formData.name,
-    //   email: formData.email,
-    //   photoURL: formData.photoURL,
-    // };
   };
 
   return (
@@ -136,20 +148,7 @@ createUser(email, password)
           <div className="p-6">
             {errors.general && (
               <div className="alert alert-error mb-4">
-                <div className="flex-1">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    className="w-6 h-6 mx-2 stroke-current">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
-                  </svg>
-                  <label>{errors.general}</label>
-                </div>
+                <div className="flex-1">{errors.general}</div>
               </div>
             )}
 
@@ -256,14 +255,16 @@ createUser(email, password)
             </form>
 
             <div className="divider text-gray-400 my-6">OR</div>
-
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="btn btn-outline btn-block border-gray-600 text-black gap-2">
-              <FaGoogle className="text-red-500" />
+            <button
+              onClick={googleSignIn}
+              className="btn btn-outline w-full mb-4">
+              <img
+                src="https://www.svgrepo.com/show/475656/google-color.svg"
+                alt="Google"
+                className="w-5 h-5 mr-2"
+              />
               Sign up with Google
-            </motion.button>
+            </button>
 
             <p className="mt-6 text-center text-sm text-gray-600">
               Already have an account?{" "}
