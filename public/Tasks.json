@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Design a Landing Page",
+    "description": "Create a modern, responsive landing page for a startup website.",
+    "deadline": "2025-07-02"
+  },
+  {
+    "title": "Write SEO Blog Post",
+    "description": "Write a 1500-word blog post about the latest digital marketing trends.",
+    "deadline": "2025-07-01"
+  },
+  {
+    "title": "Develop Mobile App UI",
+    "description": "Design user interface screens for a fitness tracking mobile app.",
+    "deadline": "2025-07-03"
+  },
+  {
+    "title": "Create Social Media Graphics",
+    "description": "Design 10 engaging social media posts for Instagram and Facebook.",
+    "deadline": "2025-07-05"
+  },
+  {
+    "title": "Edit Promotional Video",
+    "description": "Edit and enhance a 2-minute promotional video for YouTube ads.",
+    "deadline": "2025-07-04"
+  },
+  {
+    "title": "Set Up Email Marketing Campaign",
+    "description": "Prepare and launch an email campaign for a new product launch.",
+    "deadline": "2025-07-06"
+  }
+]
