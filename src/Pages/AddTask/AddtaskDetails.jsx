@@ -19,53 +19,6 @@ const AddTaskDetails = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-//  const handleSubmit = async (e) => {
-//   e.preventDefault();
-//   setLoading(true);
-
-//   try {
-//     const form = e.target;
-//     const rawFormData = new FormData(form);
-//     const taskData = Object.fromEntries(rawFormData.entries());
-
-//     // Add user info
-//     const newTask = {
-//       ...taskData,
-//       userEmail: user.email,
-//       userName: user.name,
-//     };
-
-//     const response = await fetch('/api/tasks', {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//         'Authorization': `Bearer ${localStorage.getItem('token')}`
-//       },
-//       body: JSON.stringify(newTask),
-//     });
-
-//     const data = await response.json();
-
-//     if (!response.ok) throw new Error(data.message || 'Failed to add task');
-
-//     toast.success('Task added successfully!');
-
-//     // Reset form
-//     setFormData({
-//       title: '',
-//       category: 'Web Development',
-//       description: '',
-//       deadline: '',
-//       budget: '',
-//     });
-
-//     form.reset();
-//   } catch (error) {
-//     toast.error(error.message);
-//   } finally {
-//     setLoading(false);
-//   }
-// };
 
 const handleSubmit = (e) => {
   e.preventDefault();
@@ -237,7 +190,7 @@ const handleSubmit = (e) => {
           </label>
           <input
             type="text"
-            value={user?.name || ''}
+            value={user?.displayName || ''}
             readOnly
             className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 cursor-not-allowed"
           />
