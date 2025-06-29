@@ -34,7 +34,7 @@ const handleSubmit = (e) => {
     userName: user.name,
   };
 
-  fetch("http://localhost:3000/tasks", {
+  fetch("https://freelance-task-site-server.vercel.app/tasks", {
     method: "POST",
     headers: {
       "content-type": "application/json",

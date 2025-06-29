@@ -86,7 +86,7 @@ const Register = () => {
         console.log("User profile to save:", userProfile);
 
         // Save to DB
-        return fetch("http://localhost:3000/users", {
+        fetch("https://freelance-task-site-server.vercel.app/users", {
           method: "POST",
           headers: {
             "content-type": "application/json",

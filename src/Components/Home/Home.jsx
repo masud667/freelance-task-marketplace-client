@@ -4,9 +4,10 @@ import FeaturedTasks from "../featured-tasks/FeaturedTasks";
 
 const Home = () => {
   return (
-    <div>
+    <div className="w-11/12 mx-auto">
       <Banner></Banner>
-      <FeaturedTasks></FeaturedTasks>
+       <FeaturedTasks />
+     
     </div>
   );
 };
