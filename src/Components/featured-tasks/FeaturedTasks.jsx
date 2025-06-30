@@ -4,7 +4,7 @@ const FeaturedTasks = () => {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/tasks/featured")
+    fetch("https://freelance-task-site-server.vercel.app/tasks/featured")
       .then(res => res.json())
       .then(data => setTasks(data.slice(0, 6))) // Ensure max 6 tasks
       .catch(err => console.error(err));

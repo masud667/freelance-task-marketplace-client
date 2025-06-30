@@ -12,6 +12,7 @@ import AuthProvider from "./Provider/AuthProvider.jsx";
 import ErrorPage from "./Pages/ErrorPage.jsx";
 import AddTaskPage from "./Pages/AddTask/AddTaskPage.jsx";
 import PrivateRoute from "./PrivateRoute/PrivateRoute.jsx";
+import BrowseTasks from "./Pages/BrowseTasks/BrowseTask.jsx";
 
 const router = createBrowserRouter([
   {
@@ -40,6 +41,12 @@ const router = createBrowserRouter([
       </PrivateRoute>
     ),
     loader: () => fetch("/Tasks.json"),
+  },
+  {
+    path: '/browse-tasks',
+    Component: BrowseTasks,
+    loader: () => fetch("/BrowseTask.json"),
+ 
   },
   {
     path: "/*",

@@ -131,16 +131,14 @@ const Navbar = () => {
             <li>
               <Link to="/browse-tasks">Browse Tasks</Link>
             </li>
-            {user && (
-              <>
-                <li>
-                  <Link to="/add-task">Add Task</Link>
-                </li>
-                <li>
-                  <Link to="/my-tasks">My Posted Tasks</Link>
-                </li>
-              </>
-            )}
+
+            <li>
+              <Link to="/add-task">Add Task</Link>
+            </li>
+            <li>
+              <Link to="/my-tasks">My Posted Tasks</Link>
+            </li>
+
             {!user && (
               <>
                 <li>
