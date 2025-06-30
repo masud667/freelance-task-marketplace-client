@@ -5,7 +5,7 @@ import Loading from '../Components/Loading';
 
 const PrivateRoute = ({children}) => {
     const {user, loading}= use(AuthContext)
-    console.log(user)
+    // console.log(user)
     //if-> user thake .  return children
 
     if(loading){

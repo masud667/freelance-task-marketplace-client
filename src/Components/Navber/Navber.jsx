@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, logOut } = use(AuthContext);
-  console.log(user);
+  // console.log(user);
   const handleLogout = () => {
     Swal.fire({
       title: "Are you sure you want to log out?",

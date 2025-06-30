@@ -9,7 +9,8 @@
     "skills": ["UI/UX", "Figma", "Responsive Design"],
     "postedBy": "Tech Solutions Inc.",
     "postedDate": "2023-11-10",
-    "proposals": 15
+    "proposals": 15,
+    "updatedAt": "2023-11-20"
   },
   {
     "id": 2,
@@ -21,7 +22,8 @@
     "skills": ["React Native", "Firebase", "API Integration"],
     "postedBy": "HealthFit Startup",
     "postedDate": "2023-11-05",
-    "proposals": 8
+    "proposals": 8,
+    "updatedAt": "2023-11-22"
   },
   {
     "id": 3,
@@ -33,7 +35,8 @@
     "skills": ["SEO", "Content Planning", "Social Media"],
     "postedBy": "CloudSoft Inc.",
     "postedDate": "2023-11-12",
-    "proposals": 12
+    "proposals": 12,
+    "updatedAt": "2023-11-18"
   },
   {
     "id": 4,
@@ -45,7 +48,8 @@
     "skills": ["Shopify", "E-commerce", "Payment Gateway"],
     "postedBy": "Fashion Trends Co.",
     "postedDate": "2023-11-08",
-    "proposals": 18
+    "proposals": 18,
+    "updatedAt": "2023-11-19"
   },
   {
     "id": 5,
@@ -57,7 +61,8 @@
     "skills": ["Logo Design", "Brand Identity", "Illustration"],
     "postedBy": "New Ventures LLC",
     "postedDate": "2023-11-15",
-    "proposals": 22
+    "proposals": 22,
+    "updatedAt": "2023-11-21"
   },
   {
     "id": 6,
@@ -69,7 +74,8 @@
     "skills": ["Power BI", "SQL", "Data Visualization"],
     "postedBy": "SalesMetrics Corp",
     "postedDate": "2023-11-03",
-    "proposals": 7
+    "proposals": 7,
+    "updatedAt": "2023-11-17"
   },
   {
     "id": 7,
@@ -81,7 +87,8 @@
     "skills": ["SEO", "Keyword Research", "Google Analytics"],
     "postedBy": "BrightWeb Agency",
     "postedDate": "2023-11-09",
-    "proposals": 10
+    "proposals": 10,
+    "updatedAt": "2023-11-20"
   },
   {
     "id": 8,
@@ -93,7 +100,8 @@
     "skills": ["WordPress", "PHP", "WooCommerce"],
     "postedBy": "Ecom Experts",
     "postedDate": "2023-11-07",
-    "proposals": 13
+    "proposals": 13,
+    "updatedAt": "2023-11-19"
   },
   {
     "id": 9,
@@ -105,7 +113,8 @@
     "skills": ["Video Editing", "Scriptwriting", "Animation"],
     "postedBy": "Visionary Media",
     "postedDate": "2023-11-04",
-    "proposals": 9
+    "proposals": 9,
+    "updatedAt": "2023-11-18"
   },
   {
     "id": 10,
@@ -117,7 +126,8 @@
     "skills": ["Campaign Management", "Email Marketing", "Social Media"],
     "postedBy": "LaunchPad Inc.",
     "postedDate": "2023-11-11",
-    "proposals": 11
+    "proposals": 11,
+    "updatedAt": "2023-11-21"
   },
   {
     "id": 11,
@@ -129,7 +139,8 @@
     "skills": ["Illustration", "Storyboarding", "Character Design"],
     "postedBy": "Happy Tales Publishing",
     "postedDate": "2023-11-06",
-    "proposals": 14
+    "proposals": 14,
+    "updatedAt": "2023-11-22"
   },
   {
     "id": 12,
@@ -141,7 +152,8 @@
     "skills": ["Salesforce", "API Integration", "ERP"],
     "postedBy": "Enterprise Solutions Ltd.",
     "postedDate": "2023-11-02",
-    "proposals": 6
+    "proposals": 6,
+    "updatedAt": "2023-11-16"
   },
   {
     "id": 13,
@@ -153,7 +165,8 @@
     "skills": ["3D Modeling", "Animation", "Rendering"],
     "postedBy": "TechGizmo Co.",
     "postedDate": "2023-11-13",
-    "proposals": 8
+    "proposals": 8,
+    "updatedAt": "2023-11-20"
   },
   {
     "id": 14,
@@ -165,7 +178,8 @@
     "skills": ["Copywriting", "SEO Writing", "Brand Voice"],
     "postedBy": "Smart Solutions",
     "postedDate": "2023-11-01",
-    "proposals": 17
+    "proposals": 17,
+    "updatedAt": "2023-11-17"
   },
   {
     "id": 15,
@@ -177,7 +191,8 @@
     "skills": ["Node.js", "React", "MongoDB"],
     "postedBy": "PeopleFirst HR",
     "postedDate": "2023-11-14",
-    "proposals": 5
+    "proposals": 5,
+    "updatedAt": "2023-11-23"
   },
   {
     "id": 16,
@@ -189,7 +204,8 @@
     "skills": ["Audio Editing", "Mixing", "Sound Design"],
     "postedBy": "VoiceWave Studios",
     "postedDate": "2023-11-05",
-    "proposals": 19
+    "proposals": 19,
+    "updatedAt": "2023-11-18"
   },
   {
     "id": 17,
@@ -201,7 +217,8 @@
     "skills": ["Financial Modeling", "Excel", "Data Analysis"],
     "postedBy": "Startup Growth Advisors",
     "postedDate": "2023-11-09",
-    "proposals": 7
+    "proposals": 7,
+    "updatedAt": "2023-11-20"
   },
   {
     "id": 18,
@@ -213,7 +230,8 @@
     "skills": ["Social Media", "Content Creation", "Community Management"],
     "postedBy": "BrandBuzz Agency",
     "postedDate": "2023-11-12",
-    "proposals": 20
+    "proposals": 20,
+    "updatedAt": "2023-11-22"
   },
   {
     "id": 19,
@@ -225,7 +243,8 @@
     "skills": ["Shopify", "Liquid", "UI Design"],
     "postedBy": "Luxury Line",
     "postedDate": "2023-11-08",
-    "proposals": 9
+    "proposals": 9,
+    "updatedAt": "2023-11-21"
   },
   {
     "id": 20,
@@ -237,6 +256,7 @@
     "skills": ["Translation", "Legal Writing", "Spanish"],
     "postedBy": "Global Law Partners",
     "postedDate": "2023-11-03",
-    "proposals": 16
+    "proposals": 16,
+    "updatedAt": "2023-11-17"
   }
 ]

@@ -13,6 +13,9 @@ import ErrorPage from "./Pages/ErrorPage.jsx";
 import AddTaskPage from "./Pages/AddTask/AddTaskPage.jsx";
 import PrivateRoute from "./PrivateRoute/PrivateRoute.jsx";
 import BrowseTasks from "./Pages/BrowseTasks/BrowseTask.jsx";
+import TaskDetails from "./Pages/BrowseTasks/TaskDetails.jsx";
+import BrowseDetailPage from "./Pages/BrowseTasks/BrowseDetailPage.jsx";
+import MyPostedTasks from "./Pages/MyPostedPage/MyPostedTasks.jsx";
 
 const router = createBrowserRouter([
   {
@@ -43,11 +46,25 @@ const router = createBrowserRouter([
     loader: () => fetch("/Tasks.json"),
   },
   {
-    path: '/browse-tasks',
+    path: "/browse-tasks",
     Component: BrowseTasks,
     loader: () => fetch("/BrowseTask.json"),
- 
   },
+  {
+    path: "/my-tasks",
+    Component: MyPostedTasks,
+    loader: () => fetch("/BrowseTask.json"),
+  },
+  {
+    path: "/browse-tasks/:id",
+    element: (
+      <PrivateRoute>
+       <BrowseDetailPage></BrowseDetailPage>
+      </PrivateRoute>
+    ),
+    loader: () => fetch("/BrowseTask.json"),
+  },
+
   {
     path: "/*",
     Component: ErrorPage,
