@@ -13,10 +13,10 @@ import ErrorPage from "./Pages/ErrorPage.jsx";
 import AddTaskPage from "./Pages/AddTask/AddTaskPage.jsx";
 import PrivateRoute from "./PrivateRoute/PrivateRoute.jsx";
 import BrowseTasks from "./Pages/BrowseTasks/BrowseTask.jsx";
-import TaskDetails from "./Pages/BrowseTasks/TaskDetails.jsx";
 import BrowseDetailPage from "./Pages/BrowseTasks/BrowseDetailPage.jsx";
-import MyPostedTasks from "./Pages/MyPostedPage/MyPostedTasks.jsx";
 import MyPostedPage from "./Pages/MyPostedPage/MyPostedPage.jsx";
+import UpdateTaskModal from "./Pages/MyPostedPage/UpdateTaskModal.jsx";
+import FeaturedTasks from "./Components/featured-tasks/FeaturedTasks.jsx";
 
 const router = createBrowserRouter([
   {
@@ -44,7 +44,7 @@ const router = createBrowserRouter([
         <AddTaskPage></AddTaskPage>
       </PrivateRoute>
     ),
-    loader: () => fetch("/Tasks.json"),
+    
   },
   {
     path: "/browse-tasks",
@@ -56,10 +56,18 @@ const router = createBrowserRouter([
     path: "/my-tasks",
     Component: MyPostedPage,
     loader: () =>
-      fetch("https://freelance-task-site-server.vercel.app/tasks").then((res) =>
+      fetch("http://localhost:3000/tasks").then((res) =>
         res.json()
       ),
   },
+{
+  path: "/my-tasks/update-task/:id",
+  loader: ({params}) =>
+      fetch(`http://localhost:3000/tasks/${params.id}`).then((res) =>
+        res.json()
+      ),
+  Component: UpdateTaskModal,
+},
 
   {
     path: "/browse-tasks/:id",

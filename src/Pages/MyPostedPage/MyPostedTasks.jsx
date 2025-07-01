@@ -14,7 +14,6 @@ const MyPostedTasks = ({ myTasks }) => {
   const [userBidCount, setUserBidCount] = useState(0);
 
   useEffect(() => {
-    console.log(myTasks)
     if (!user) {
       navigate("/login", { state: { from: "/my-tasks" } });
       return;
@@ -207,7 +206,7 @@ const MyPostedTasks = ({ myTasks }) => {
                           <span className="sr-only md:not-sr-only">Bids</span>
                         </button>
                         <button
-                          onClick={() => navigate(`/update-task/${task.id}`)}
+                          onClick={() => navigate(`/my-tasks/update-task/${task._id}`)}
                           className="text-yellow-600 hover:text-yellow-900 flex items-center"
                           title="Edit Task"
                         >

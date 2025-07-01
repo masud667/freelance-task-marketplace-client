@@ -9,7 +9,6 @@ import {
 } from "react-icons/fa";
 import Header from "../../Components/Header/Header";
 import { Link, useLoaderData } from "react-router";
-import { div } from "framer-motion/client";
 
 const BrowseTasks = () => {
   // Filter states

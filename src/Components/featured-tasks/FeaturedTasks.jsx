@@ -4,14 +4,15 @@ const FeaturedTasks = () => {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    fetch("https://freelance-task-site-server.vercel.app/tasks/featured")
+    fetch("/Tasks.json")
       .then(res => res.json())
-      .then(data => setTasks(data.slice(0, 6))) // Ensure max 6 tasks
-      .catch(err => console.error(err));
+      .then(data => {
+         const sorted = data.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+        setTasks(sorted);
+      });
   }, []);
 
-  // Handle empty state
-  if (tasks.length === 0) {
+  if (!tasks || tasks.length === 0) {
     return (
       <div className="py-16 text-center">
         <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-teal-100 flex items-center justify-center">
@@ -37,9 +38,9 @@ const FeaturedTasks = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {tasks.map(task => (
-          <div 
-            key={task._id} 
+        {tasks.slice(0, 6).map(task => (
+          <div
+            key={task._id}
             className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
           >
             <div className="p-6">
@@ -56,7 +57,7 @@ const FeaturedTasks = () => {
               </div>
 
               <p className="mt-4 text-gray-600 line-clamp-2 h-12">{task.description}</p>
-              
+
               <div className="mt-6 grid grid-cols-2 gap-4">
                 <div className="flex items-center">
                   <div className="flex-shrink-0 bg-teal-100 p-2 rounded-lg">
@@ -67,14 +68,14 @@ const FeaturedTasks = () => {
                   <div className="ml-3">
                     <p className="text-xs text-gray-500">Deadline</p>
                     <p className="text-sm font-medium text-gray-900">
-                      {new Date(task.deadline).toLocaleDateString('en-US', { 
-                        month: 'short', 
-                        day: 'numeric' 
+                      {new Date(task.deadline).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
                       })}
                     </p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center">
                   <div className="flex-shrink-0 bg-teal-100 p-2 rounded-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -87,7 +88,7 @@ const FeaturedTasks = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className="mt-8 pt-5 border-t border-gray-100 flex justify-between items-center">
                 <div className="flex items-center">
                   <div className="bg-gray-200 border-2 border-dashed rounded-xl w-10 h-10" />
