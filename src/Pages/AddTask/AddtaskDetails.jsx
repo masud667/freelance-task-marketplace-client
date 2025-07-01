@@ -2,6 +2,7 @@ import React, { useState, use } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { AuthContext } from '../../Provider/AuthContext';
+import { Navigate } from 'react-router';
 
 const AddTaskDetails = () => {
   const { user } = use(AuthContext);
@@ -32,6 +33,8 @@ const handleSubmit = (e) => {
     ...taskData,
     userEmail: user.email,
     userName: user.name,
+    creationTime: new Date().toISOString(),
+
   };
 
   fetch("https://freelance-task-site-server.vercel.app/tasks", {
@@ -54,6 +57,8 @@ const handleSubmit = (e) => {
           budget: '',
         });
         form.reset();
+        Navigate('/my-tasks');
+
       } else {
         throw new Error("Failed to add task!");
       }
