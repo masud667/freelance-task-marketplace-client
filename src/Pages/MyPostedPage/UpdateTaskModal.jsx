@@ -45,7 +45,7 @@ const UpdateTaskModal = ({ onClose, onUpdate }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    fetch(`http://localhost:3000/tasks/${_id}`, {
+    fetch(`https://freelance-task-site-server.vercel.app/tasks/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

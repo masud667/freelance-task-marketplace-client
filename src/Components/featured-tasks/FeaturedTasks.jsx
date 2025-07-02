@@ -20,7 +20,7 @@ const FeaturedTasks = () => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
         </div>
-        <h3 className="text-xl font-semibold text-gray-700 mb-2">No Featured Tasks Yet</h3>
+        <h3 className="text-xl font-semibold text-purple-700 mb-2 ">No Featured Tasks Yet</h3>
         <p className="text-gray-500 max-w-md mx-auto">Check back soon for featured opportunities. New tasks added daily!</p>
       </div>
     );
@@ -29,10 +29,10 @@ const FeaturedTasks = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-500">
           Featured <span className="text-teal-500">Opportunities</span>
         </h2>
-        <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+        <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
           Discover top-rated tasks with competitive budgets and clear deadlines
         </p>
       </div>
@@ -41,7 +41,7 @@ const FeaturedTasks = () => {
         {tasks.slice(0, 6).map(task => (
           <div
             key={task._id}
-            className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+            className=" rounded-xl border border-teal-500 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
           >
             <div className="p-6">
               <div className="flex justify-between items-start">
@@ -49,14 +49,14 @@ const FeaturedTasks = () => {
                   <span className="inline-block px-3 py-1 text-xs font-semibold text-teal-600 bg-teal-50 rounded-full">
                     {task.category}
                   </span>
-                  <h3 className="mt-3 text-xl font-bold text-gray-900 line-clamp-1">{task.title}</h3>
+                  <h3 className="mt-3 text-xl font-bold text-gray-500 line-clamp-1">{task.title}</h3>
                 </div>
                 <span className="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-0.5 rounded">
                   FEATURED
                 </span>
               </div>
 
-              <p className="mt-4 text-gray-600 line-clamp-2 h-12">{task.description}</p>
+              <p className="mt-4 text-gray-500 line-clamp-2 h-12">{task.description}</p>
 
               <div className="mt-6 grid grid-cols-2 gap-4">
                 <div className="flex items-center">
@@ -67,7 +67,7 @@ const FeaturedTasks = () => {
                   </div>
                   <div className="ml-3">
                     <p className="text-xs text-gray-500">Deadline</p>
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-gray-500">
                       {new Date(task.deadline).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
@@ -84,7 +84,7 @@ const FeaturedTasks = () => {
                   </div>
                   <div className="ml-3">
                     <p className="text-xs text-gray-500">Budget</p>
-                    <p className="text-sm font-medium text-gray-900">${task.budget}</p>
+                    <p className="text-sm font-medium text-gray-500">${task.budget}</p>
                   </div>
                 </div>
               </div>
@@ -93,7 +93,7 @@ const FeaturedTasks = () => {
                 <div className="flex items-center">
                   <div className="bg-gray-200 border-2 border-dashed rounded-xl w-10 h-10" />
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-gray-900">Client</p>
+                    <p className="text-sm font-medium text-gray-500">Client</p>
                     <p className="text-xs text-gray-500">Verified</p>
                   </div>
                 </div>

@@ -45,7 +45,7 @@ if (loading || loadingTasks) {
     });
 
     if (result.isConfirmed) {
-      await fetch(`http://localhost:3000/tasks/${taskId}`, {
+      await fetch(`https://freelance-task-site-server.vercel.app/tasks/${taskId}`, {
         method: "DELETE",
       });
 

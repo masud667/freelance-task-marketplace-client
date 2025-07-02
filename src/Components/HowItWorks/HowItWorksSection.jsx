@@ -57,11 +57,11 @@ const HowItWorksSection = () => {
 
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-white to-gray-50">
+    <section className="py-16 px-4 ">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">How <span className='text-teal-600'>TaskFlow Works</span></h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <h2 className="text-4xl font-bold text-gray-500 mb-4">How <span className='text-teal-600'>TaskFlow Works</span></h2>
+          <p className="text-lg text-gray-500 max-w-3xl mx-auto">
             Simple steps to get your projects done with the best talent
           </p>
         </div>
@@ -70,18 +70,18 @@ const HowItWorksSection = () => {
           {steps.map((step, index) => (
             <div 
               key={index} 
-              className="w-full md:w-64 bg-white rounded-xl shadow-lg p-6 border border-gray-100 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              className="w-full md:w-64 rounded-xl shadow-lg p-6 border border-gray-100 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
               <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-6 ${step.color}`}>
                 {step.icon}
               </div>
-              <div className="text-lg font-bold text-gray-800 mb-2 flex items-center">
-                <span className="mr-2 bg-gray-800 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm">
+              <div className="text-lg font-bold text-gray-500 mb-2 flex items-center">
+                <span className="mr-2 bg-gray-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm">
                   {index + 1}
                 </span>
                 {step.title}
               </div>
-              <p className="text-gray-600">{step.description}</p>
+              <p className="text-gray-500">{step.description}</p>
             </div>
           ))}
         </div>

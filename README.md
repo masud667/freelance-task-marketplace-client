@@ -1,12 +1,24 @@
-# React + Vite
+# Freelance Task Marketplace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Live Site
+[https://freelance-task-marketpla-f462b.web.app/](https://freelance-task-marketpla-f462b.web.app/)
 
-Currently, two official plugins are available:
+## Features
+- Post and manage freelance tasks with deadlines and budgets
+- Browse and bid on tasks from other freelancers
+- User authentication with email/password and Google login
+- Dashboard to track posted tasks and bids
+- Light and dark mode toggle (Home page)
+- Modern design using React, TailwindCSS & DaisyUI
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- React + Vite
+- Tailwind CSS
+- DaisyUI
+- Firebase Authentication
+- MongoDB & Express (for backend)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Setup
+```bash
+npm install
+npm run dev

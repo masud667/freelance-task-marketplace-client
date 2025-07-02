@@ -70,13 +70,13 @@ const TaskCategories = () => {
     : popularTasks.filter(task => task.category === activeCategory);
 
   return (
-    <section className="py-16 px-4 bg-gray-50">
+    <section className="py-16 px-4 ">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">
+          <h2 className="text-4xl font-bold text-gray-500 mb-4">
             Browse <span className='text-teal-600'>Task Categories</span>
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-500 max-w-3xl mx-auto">
             Find the perfect service for your project among thousands of skilled freelancers
           </p>
         </div>
@@ -87,7 +87,7 @@ const TaskCategories = () => {
             className={`btn rounded-full px-6 py-2 transition-all ${
               activeCategory === 'all' 
                 ? 'btn-primary bg-gradient-to-r from-teal-500 to-purple-600 text-white' 
-                : 'btn-outline border-gray-300 text-gray-700 hover:border-teal-500'
+                : 'btn-outline border-gray-300 text-gray-500 hover:border-teal-500'
             }`}
             onClick={() => setActiveCategory('all')}
           >
@@ -100,7 +100,7 @@ const TaskCategories = () => {
               className={`btn rounded-full px-5 py-2 flex items-center transition-all ${
                 activeCategory === category.id
                   ? 'btn-primary bg-gradient-to-r from-teal-500 to-purple-600 text-white'
-                  : 'btn-outline border-gray-300 text-gray-700 hover:border-teal-500'
+                  : 'btn-outline border-gray-300 text-gray-500 hover:border-teal-500'
               }`}
               onClick={() => setActiveCategory(category.id)}
             >
@@ -118,24 +118,24 @@ const TaskCategories = () => {
           {filteredTasks.map((task, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
+              className="rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
             >
               <div className="p-6">
                 <div className="flex justify-between items-start mb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-gray-800">{task.title}</h3>
+                    <h3 className="text-xl font-bold text-gray-500">{task.title}</h3>
                     <div className="badge badge-primary badge-outline mt-2">
                       {categories.find(cat => cat.id === task.category)?.name}
                     </div>
                   </div>
                   <div className="avatar placeholder">
-                    <div className="bg-teal-100 text-teal-600 rounded-full w-12">
+                    <div className="bg-teal-100 text-teal-600 rounded-full text-2xl p-2">
                       {categories.find(cat => cat.id === task.category)?.icon}
                     </div>
                   </div>
                 </div>
                 
-                <p className="text-gray-600 mb-6">{task.description}</p>
+                <p className="text-gray-500 mb-6">{task.description}</p>
                 
                 <div className="flex justify-between items-center">
                   <div>
@@ -149,7 +149,7 @@ const TaskCategories = () => {
                 </div>
               </div>
               
-              <div className="bg-gray-50 px-6 py-4 border-t border-gray-100 flex justify-between items-center">
+              <div className=" px-6 py-4 border-t border-gray-100 flex justify-between items-center">
                 <div className="flex items-center">
                   <div className="avatar-group -space-x-4">
                     {[1, 2, 3].map((item) => (
@@ -163,7 +163,7 @@ const TaskCategories = () => {
                       </div>
                     ))}
                   </div>
-                  <span className="ml-4 text-gray-600">20+ freelancers</span>
+                  <span className="ml-4 text-gray-500">20+ freelancers</span>
                 </div>
                 <button className="btn btn-sm btn-primary bg-gradient-to-r from-teal-500 to-purple-600 border-0">
                   Browse Tasks
@@ -196,11 +196,11 @@ const TaskCategories = () => {
         </div>
 
         {/* Final CTA */}
-        <div className="text-center bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-          <h3 className="text-3xl font-bold text-gray-800 mb-4">
+        <div className="text-center  rounded-2xl shadow-lg p-8 border border-gray-100">
+          <h3 className="text-3xl font-bold text-gray-500 mb-4">
             Ready to find the perfect freelancer?
           </h3>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+          <p className="text-gray-500 max-w-2xl mx-auto mb-8">
             Join thousands of businesses that have found success with our marketplace. 
             Post your task today and get proposals from skilled professionals within minutes.
           </p>

@@ -56,12 +56,12 @@ const router = createBrowserRouter([
     path: "/my-tasks",
     Component: MyPostedPage,
     loader: () =>
-      fetch("http://localhost:3000/tasks").then((res) => res.json()),
+      fetch("https://freelance-task-site-server.vercel.app/tasks").then((res) => res.json()),
   },
   {
     path: "/my-tasks/update-task/:id",
     loader: ({ params }) =>
-      fetch(`http://localhost:3000/tasks/${params.id}`).then((res) =>
+      fetch(`https://freelance-task-site-server.vercel.app/tasks/${params.id}`).then((res) =>
         res.json()
       ),
     Component: UpdateTaskModal,
