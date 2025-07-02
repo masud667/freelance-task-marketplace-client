@@ -17,6 +17,7 @@ import BrowseDetailPage from "./Pages/BrowseTasks/BrowseDetailPage.jsx";
 import MyPostedPage from "./Pages/MyPostedPage/MyPostedPage.jsx";
 import UpdateTaskModal from "./Pages/MyPostedPage/UpdateTaskModal.jsx";
 import FeaturedTasks from "./Components/featured-tasks/FeaturedTasks.jsx";
+import TermsPage from "./Pages/TermsPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -44,7 +45,6 @@ const router = createBrowserRouter([
         <AddTaskPage></AddTaskPage>
       </PrivateRoute>
     ),
-    
   },
   {
     path: "/browse-tasks",
@@ -56,18 +56,16 @@ const router = createBrowserRouter([
     path: "/my-tasks",
     Component: MyPostedPage,
     loader: () =>
-      fetch("http://localhost:3000/tasks").then((res) =>
-        res.json()
-      ),
+      fetch("http://localhost:3000/tasks").then((res) => res.json()),
   },
-{
-  path: "/my-tasks/update-task/:id",
-  loader: ({params}) =>
+  {
+    path: "/my-tasks/update-task/:id",
+    loader: ({ params }) =>
       fetch(`http://localhost:3000/tasks/${params.id}`).then((res) =>
         res.json()
       ),
-  Component: UpdateTaskModal,
-},
+    Component: UpdateTaskModal,
+  },
 
   {
     path: "/browse-tasks/:id",
@@ -78,7 +76,10 @@ const router = createBrowserRouter([
     ),
     loader: () => fetch("/BrowseTask.json"),
   },
-
+  {
+    path: "/terms",
+    Component: TermsPage,
+  },
   {
     path: "/*",
     Component: ErrorPage,

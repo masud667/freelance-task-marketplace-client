@@ -3,6 +3,7 @@ import Banner from "../BannerSection/Banner";
 import FeaturedTasks from "../featured-tasks/FeaturedTasks";
 import HowItWorksSection from "../HowItWorks/HowItWorksSection";
 import TaskCategories from "../TaskCategories/TaskCategories";
+import Footer from "../Footer/Footer";
 
 const Home = () => {
   return (
@@ -11,6 +12,7 @@ const Home = () => {
        <FeaturedTasks />
      <HowItWorksSection></HowItWorksSection>
      <TaskCategories></TaskCategories>
+     <Footer></Footer>
     </div>
   );
 };

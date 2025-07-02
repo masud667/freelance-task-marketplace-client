@@ -67,7 +67,6 @@ if (loading || loadingTasks) {
       [taskId]: (prev[taskId] || 0) + 1,
     }));
     setUserBidCount((prev) => prev + 1);
-    navigate(`/task-bids/${taskId}`);
   };
 
   const formatDate = (dateString) => {
