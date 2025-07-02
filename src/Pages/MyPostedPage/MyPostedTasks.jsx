@@ -16,8 +16,7 @@ const [loadingTasks, setLoadingTasks] = useState(true);
   const [userBidCount, setUserBidCount] = useState(0);
 
   useEffect(() => {
-  if (loading) return; // Wait for auth loading to finish
-
+  if (loading) return; 
   if (!user) {
     navigate("/login", { state: { from: "/my-tasks" } });
     return;
