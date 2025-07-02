@@ -55,7 +55,7 @@ const AuthProvider = ({ children }) => {
     logOut,
     logIn
   };
-  return <AuthContext value={userInfo}>{children}</AuthContext>;
+  return <AuthContext.Provider value={userInfo}>{children}</AuthContext.Provider>;
 };
 
 export default AuthProvider;

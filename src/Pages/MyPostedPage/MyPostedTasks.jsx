@@ -2,41 +2,65 @@ import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router";
 import { AuthContext } from "../../Provider/AuthContext";
 import { FaEye, FaEdit, FaTrash } from "react-icons/fa";
+import Swal from "sweetalert2";
+import Loading from "../../Components/Loading";
 
 const MyPostedTasks = ({ myTasks }) => {
+  const { user, loading } = useContext(AuthContext);
+const [tasks, setTasks] = useState(myTasks || []);
+const [loadingTasks, setLoadingTasks] = useState(true);
   const navigate = useNavigate();
-  const { user } = useContext(AuthContext);
-  const [tasks, setTasks] = useState(myTasks || []);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [bidCounts, setBidCounts] = useState({});
   const [userBidCount, setUserBidCount] = useState(0);
 
   useEffect(() => {
-    if (!user) {
-      navigate("/login", { state: { from: "/my-tasks" } });
-      return;
-    }
+  if (loading) return; // Wait for auth loading to finish
 
-    if (myTasks) {
-      setTasks(myTasks);
-    }
-    setLoading(false);
-  }, [user, navigate, myTasks]);
+  if (!user) {
+    navigate("/login", { state: { from: "/my-tasks" } });
+    return;
+  }
+
+  if (myTasks) {
+    setTasks(myTasks);
+  }
+  setLoadingTasks(false);
+}, [user, loading, navigate, myTasks]);
+
+if (loading || loadingTasks) {
+  return <Loading />;
+}
 
   const handleDelete = async (taskId) => {
-    try {
-      // এখানে তোমার API call লাগবে আসলে ডিলিট করার জন্য
-      // await fetch(`/api/tasks/${taskId}`, { method: 'DELETE' });
+  try {
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    });
 
-      setTasks(tasks.filter((task) => task.id !== taskId));
+    if (result.isConfirmed) {
+      await fetch(`http://localhost:3000/tasks/${taskId}`, {
+        method: "DELETE",
+      });
+
+      setTasks(tasks.filter((task) => task._id !== taskId));
       setDeleteConfirm(null);
-    } catch (err) {
-      console.error(err);
-      setError("Failed to delete task");
+
+      Swal.fire("Deleted!", "Your task has been deleted.", "success");
     }
-  };
+  } catch (err) {
+    console.error(err);
+    setError("Failed to delete task");
+    Swal.fire("Error!", "Failed to delete task.", "error");
+  }
+};
 
   const handleViewBids = (taskId) => {
     setBidCounts((prev) => ({
@@ -75,9 +99,7 @@ const MyPostedTasks = ({ myTasks }) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500"></div>
-      </div>
+      <Loading></Loading>
     );
   }
 
@@ -172,7 +194,8 @@ const MyPostedTasks = ({ myTasks }) => {
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {tasks.map((task) => (
-                  <tr key={task.id} className="hover:bg-gray-50">
+                  
+                  <tr key={task._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">
                         {task.title}
@@ -192,13 +215,13 @@ const MyPostedTasks = ({ myTasks }) => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
-                        {bidCounts[task.id] || task.bids} bids
+                        {bidCounts[task._id] || task.bids} bids
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex justify-end space-x-2">
                         <button
-                          onClick={() => handleViewBids(task.id)}
+                          onClick={() => handleViewBids(task._id)}
                           className="text-teal-600 hover:text-teal-900 flex items-center"
                           title="View Bids"
                         >
@@ -214,7 +237,7 @@ const MyPostedTasks = ({ myTasks }) => {
                           <span className="sr-only md:not-sr-only">Update</span>
                         </button>
                         <button
-                          onClick={() => setDeleteConfirm(task.id)}
+                          onClick={() => setDeleteConfirm(task._id)}
                           className="text-red-600 hover:text-red-900 flex items-center"
                           title="Delete Task"
                         >

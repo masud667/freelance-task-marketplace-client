@@ -2,9 +2,10 @@ import React, { useState, use } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { AuthContext } from '../../Provider/AuthContext';
-import { Navigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const AddTaskDetails = () => {
+  const navigate = useNavigate()
   const { user } = use(AuthContext);
   const [formData, setFormData] = useState({
     title: '',
@@ -57,7 +58,7 @@ const handleSubmit = (e) => {
           budget: '',
         });
         form.reset();
-        Navigate('/my-tasks');
+        navigate('/my-tasks');
 
       } else {
         throw new Error("Failed to add task!");
